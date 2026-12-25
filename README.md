@@ -1,5 +1,5 @@
 # olist-ecommerce-analysis
-Exploring Olist e-commerce data to understand sales trends, customer behaviour and business performance using SQL and Python.
+An independent project using SQL and Python to work through Olist's e-commerce data and examine sales, orders, delivery performance and customer activity.
 SQL · Python · HTML/JavaScript
 
 **Data:** real, anonymised orders from [Olist's public repository](https://github.com/olist/work-at-olist-data) (MIT licence), a Brazilian marketplace. This is an independent portfolio project, not work for Olist.
