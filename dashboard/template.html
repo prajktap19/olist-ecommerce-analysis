@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Olist sales and delivery</title>
+<style>body{font-family:system-ui,sans-serif;max-width:900px;margin:auto;padding:16px;background:#fff;color:#17202a}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.card{border:1px solid #dde3ea;border-radius:8px;padding:10px}.card b{display:block;font-size:1.4em}
+.row{display:grid;grid-template-columns:80px 1fr 90px;gap:8px;margin:3px 0}.bar{background:#2a6f97;height:16px}select{margin:0 12px 12px 4px}</style></head><body>
+<h1>Olist sales and delivery</h1>
+<p>Real, anonymised orders published by Olist (Brazil). Delivered orders, January 2017 to August 2018.</p>
+<label>State<select id="state"></select></label><label>Year<select id="year"><option value="">All</option><option>2017</option><option>2018</option></select></label>
+<div class="cards" id="cards"></div><h2>Revenue by month (BRL)</h2><div id="months"></div>
+<script>
+const D=__DATA__, el=id=>document.getElementById(id);
+const fmt=(x,d=0)=>Number.isFinite(x)?x.toLocaleString('en-GB',{maximumFractionDigits:d,minimumFractionDigits:d}):'-';
+el('state').innerHTML='<option value="">All</option>'+[...new Set(D.map(r=>r[0]))].sort().map(s=>`<option>${s}</option>`).join('');
+function render(){
+ const s=el('state').value,y=el('year').value;
+ const rows=D.filter(r=>(!s||r[0]===s)&&(!y||r[1].startsWith(y)));
+ let rev=0,late=0,score=0,n=0;const m={};
+ for(const r of rows){rev+=r[2];late+=r[4];if(r[3]!==null){score+=r[3];n++}m[r[1]]=(m[r[1]]||0)+r[2]}
+ el('cards').innerHTML=[['Orders',fmt(rows.length)],['Revenue (BRL)',fmt(rev)],['Average order (BRL)',fmt(rev/rows.length,2)],['Late deliveries',fmt(100*late/rows.length,2)+'%'],['Average review',fmt(score/n,2)]]
+  .map(([k,v])=>`<div class="card">${k}<b>${v}</b></div>`).join('');
+ const max=Math.max(...Object.values(m));
+ el('months').innerHTML=Object.keys(m).sort().map(k=>`<div class="row"><span>${k}</span><div><div class="bar" style="width:${100*m[k]/max}%"></div></div><span>${fmt(m[k])}</span></div>`).join('')||'No orders.';
+}
+el('state').onchange=el('year').onchange=render;render();
+</script></body></html>
